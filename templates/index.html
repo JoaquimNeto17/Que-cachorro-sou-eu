@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Que Cachorro Sou Eu?</title>
+</head>
+<body>
+    <div class="tail">
+        <span>🐕</span>
+    </div>
+    
+    <h1>Que cachorro sou eu?</h1>
+    
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    <form action="/dog" method="post">
+        <div class="input-group">
+            <input type="text" name="nome" placeholder="Informe o seu nome" autocomplete="off">
+            <span class="input-icon">🦴</span>
+        </div>
+        <button type="submit">Encontrar meu cachorro</button>
+        
+        <div class="paw-prints">
+            <span style="top: 10%; left: 5%;">🐾</span>
+            <span style="top: 20%; right: 10%;">🐾</span>
+            <span style="bottom: 30%; left: 15%;">🐾</span>
+            <span style="bottom: 40%; right: 20%;">🐾</span>
+        </div>
+    </form>
+
+    <hr>
+
+    <div class="image-container">
+        {% if url_imagem %}    
+            <img src="{{ url_imagem }}" class="imagem_cachorro" alt="Foto do cachorro" />
+            <div class="image-frame"></div>
+        {% else %}
+            <img src="../static/dog.jfif" class="imagem_cachorro" alt="Imagem de cachorro" />
+        {% endif %}
+    </div>
+
+    {% if nome %}
+        <p class="nome_cachorro">{{ nome }}, esse cachorro é você!</p>
+    {% endif %}
+
+    <script>
+        class DogSiteAnimations {
+            constructor() {
+                this.dogEmojis = ['🐕', '🐶', '🦴', '🐾', '🐩', '🐕‍🦺', '🦮'];
+                this.barks = ['Woof!', 'Au au!', 'Ruff!', 'Bow-wow!'];
+                this.init();
+            }
+
+            init() {
+                this.createParticles();
+                this.createBarkingEffect();
+                this.setupImageObserver();
+                this.setupFormEffects();
+            }
+
+            createParticles() {
+                const particlesDiv = document.createElement('div');
+                particlesDiv.className = 'particles';
+                document.body.prepend(particlesDiv);
+
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                    particle.style.animationDelay = Math.random() * 10 + 's';
+                    particle.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    
+                    const emojis = [...this.dogEmojis, '🦴', '🐾', '🐕'];
+                    particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    particlesDiv.appendChild(particle);
+                }
+            }
+
+            createBarkingEffect() {
+                const button = document.querySelector('button');
+                if (!button) return;
+
+                button.addEventListener('click', (e) => {
+                    if (Math.random() > 0.7) { // 30% de chance de latir
+                        this.showBark(button);
+                    }
+                });
+            }
+
+            showBark(element) {
+                const bark = document.createElement('div');
+                bark.textContent = this.barks[Math.floor(Math.random() * this.barks.length)];
+                bark.style.position = 'absolute';
+                bark.style.top = '-40px';
+                bark.style.left = '50%';
+                bark.style.transform = 'translateX(-50%)';
+                bark.style.background = 'rgba(255,255,255,0.9)';
+                bark.style.padding = '10px 20px';
+                bark.style.borderRadius = '30px';
+                bark.style.color = '#8B4513';
+                bark.style.fontWeight = 'bold';
+                bark.style.animation = 'barkFloat 1s ease-out forwards';
+                bark.style.pointerEvents = 'none';
+                
+                element.style.position = 'relative';
+                element.appendChild(bark);
+                
+                setTimeout(() => bark.remove(), 1000);
+            }
+
+            setupImageObserver() {
+                const img = document.querySelector('.imagem_cachorro');
+                if (!img) return;
+
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
+                            if (mutation.target.src && !mutation.target.src.includes('placeholder')) {
+                                this.createDogConfetti();
+                                this.playHappyBarks();
+                            }
+                        }
+                    });
+                });
+                
+                observer.observe(img, { attributes: true });
+            }
+
+            createDogConfetti() {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.top = '0';
+                confetti.style.left = '0';
+                confetti.style.width = '100%';
+                confetti.style.height = '100%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+
+                const dogEmojis = ['🐕', '🐶', '🦴', '🐾', '🎉', '✨', '⭐', '🦮'];
+                
+                for (let i = 0; i < 40; i++) {
+                    setTimeout(() => {
+                        const piece = document.createElement('div');
+                        piece.style.position = 'absolute';
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.style.top = '-20px';
+                        piece.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                        piece.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                        piece.textContent = dogEmojis[Math.floor(Math.random() * dogEmojis.length)];
+                        confetti.appendChild(piece);
+
+                        setTimeout(() => piece.remove(), 4000);
+                    }, i * 50);
+                }
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+
+            playHappyBarks() {
+                const barks = ['Woof woof!', 'AU AU AU!', 'Ruff ruff!', 'Bow wow wow!'];
+                const nomeElement = document.querySelector('.nome_cachorro');
+                
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const barkMsg = document.createElement('div');
+                        barkMsg.textContent = barks[i % barks.length];
+                        barkMsg.style.position = 'fixed';
+                        barkMsg.style.bottom = '50px';
+                        barkMsg.style.right = '50px';
+                        barkMsg.style.background = 'rgba(255,255,255,0.9)';
+                        barkMsg.style.padding = '15px 25px';
+                        barkMsg.style.borderRadius = '40px';
+                        barkMsg.style.fontSize = '1.5rem';
+                        barkMsg.style.fontWeight = 'bold';
+                        barkMsg.style.color = '#8B4513';
+                        barkMsg.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+                        barkMsg.style.animation = 'barkPop 0.3s ease-out';
+                        barkMsg.style.zIndex = '10000';
+                        document.body.appendChild(barkMsg);
+                        
+                        setTimeout(() => barkMsg.remove(), 1000);
+                    }, i * 500);
+                }
+            }
+
+            setupFormEffects() {
+                const form = document.querySelector('form');
+                const input = document.querySelector('input');
+                
+                if (!form || !input) return;
+
+                input.addEventListener('focus', () => {
+                    const tail = document.querySelector('.tail span');
+                    if (tail) {
+                        tail.style.animation = 'tailWag 0.3s infinite';
+                    }
+                });
+
+                input.addEventListener('blur', () => {
+                    const tail = document.querySelector('.tail span');
+                    if (tail) {
+                        tail.style.animation = 'tailWag 1s infinite';
+                    }
+                });
+            }
+        }
+
+        // Estilos adicionais
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes tailWag {
+                0%, 100% { transform: rotate(0deg) scaleX(1); }
+                50% { transform: rotate(30deg) scaleX(0.9); }
+            }
+            
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes barkFloat {
+                0% {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-50px);
+                }
+            }
+            
+            @keyframes barkPop {
+                0% {
+                    transform: scale(0);
+                    opacity: 0;
+                }
+                50% {
+                    transform: scale(1.2);
+                }
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            window.dogSite = new DogSiteAnimations();
+        });
+    </script>
+</body>
+</html>

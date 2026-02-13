@@ -1,0 +1,547 @@
+/* static/style.css - VERSÃO PREMIUM CACHORRO */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FFB347;       /* Laranja */
+    --secondary: #8B4513;      /* Marrom */
+    --accent: #FFD700;         /* Dourado */
+    --gradient-1: linear-gradient(135deg, #FFB347 0%, #8B4513 100%);
+    --gradient-2: linear-gradient(45deg, #FF9A3C 0%, #FFD7A5 50%, #DEB887 100%);
+    --gradient-3: radial-gradient(circle at 30% 30%, #FFB347, #8B4513);
+    --shadow-sm: 0 5px 15px rgba(139, 69, 19, 0.2);
+    --shadow-md: 0 15px 30px rgba(139, 69, 19, 0.3);
+    --shadow-lg: 0 30px 60px rgba(139, 69, 19, 0.4);
+    --shadow-glow: 0 0 30px rgba(255, 179, 71, 0.5);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--gradient-1);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fundo animado com ossinhos */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.2;
+    animation: floatParticle linear infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.5);
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg) scale(1);
+        opacity: 0;
+    }
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Título principal com ossos */
+h1 {
+    color: #fff;
+    font-size: 5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    position: relative;
+    animation: titleEntrance 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    text-align: center;
+    word-break: break-word;
+    text-shadow: 
+        0 1px 0 #DEB887,
+        0 2px 0 #D2691E,
+        0 3px 0 #B8860B,
+        0 4px 0 #8B4513,
+        0 5px 0 #654321,
+        0 6px 1px rgba(0,0,0,.1),
+        0 0 5px rgba(0,0,0,.1),
+        0 1px 3px rgba(0,0,0,.3),
+        0 3px 5px rgba(0,0,0,.2),
+        0 5px 10px rgba(0,0,0,.25),
+        0 10px 10px rgba(0,0,0,.2),
+        0 20px 20px rgba(0,0,0,.15);
+}
+
+/* Ossinhos decorativos ao redor do título */
+h1::before, h1::after {
+    content: "🦴";
+    position: absolute;
+    font-size: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: rotateBone 4s linear infinite;
+    filter: drop-shadow(0 0 10px var(--accent));
+}
+
+h1::before {
+    left: -80px;
+}
+
+h1::after {
+    right: -80px;
+}
+
+@keyframes rotateBone {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+/* Formulário com design moderno */
+form {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 60px 60px 30px 30px;
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 0 15px rgba(255, 255, 255, 0.1),
+        0 0 0 30px rgba(255, 255, 255, 0.05);
+    margin-bottom: 30px;
+    position: relative;
+    animation: formEntrance 1s ease-out 0.3s both;
+    max-width: 600px;
+    width: 100%;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+form:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 0 20px rgba(255, 255, 255, 0.15),
+        0 0 0 40px rgba(255, 255, 255, 0.05);
+}
+
+/* Orelhas de cachorro */
+form::before, form::after {
+    content: "🐕";
+    position: absolute;
+    font-size: 80px;
+    top: -50px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+    animation: earWag 3s ease-in-out infinite;
+    text-shadow: 0 5px 0 rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+form::before {
+    left: 20px;
+    transform: rotate(-20deg) scaleX(-1);
+}
+
+form::after {
+    right: 20px;
+    transform: rotate(20deg);
+}
+
+@keyframes earWag {
+    0%, 100% { transform: rotate(-20deg) scaleX(-1) translateY(0); }
+    25% { transform: rotate(-25deg) scaleX(-1) translateY(-5px); }
+    75% { transform: rotate(-15deg) scaleX(-1) translateY(5px); }
+}
+
+form::after {
+    animation-name: earWagRight;
+}
+
+@keyframes earWagRight {
+    0%, 100% { transform: rotate(20deg) translateY(0); }
+    25% { transform: rotate(25deg) translateY(-5px); }
+    75% { transform: rotate(15deg) translateY(5px); }
+}
+
+/* Rabo de cachorro animado */
+.tail {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: -30px;
+    right: -30px;
+    pointer-events: none;
+}
+
+.tail span {
+    position: absolute;
+    font-size: 60px;
+    animation: tailWag 1s ease-in-out infinite;
+    transform-origin: left top;
+}
+
+@keyframes tailWag {
+    0%, 100% { transform: rotate(0deg) scaleX(1); }
+    50% { transform: rotate(30deg) scaleX(0.9); }
+}
+
+/* Pegadas de cachorro */
+.paw-prints {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.paw-prints span {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.3;
+    animation: pawFade 2s ease-in-out infinite;
+}
+
+@keyframes pawFade {
+    0%, 100% { opacity: 0.2; transform: translateX(0); }
+    50% { opacity: 0.5; transform: translateX(5px); }
+}
+
+/* Campo de input premium */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 20px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    padding-left: 60px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    animation: boneBounce 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes boneBounce {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.2); }
+}
+
+input[type="text"]:focus {
+    outline: none;
+    background: white;
+    box-shadow: 
+        inset 0 2px 10px rgba(0,0,0,0.1),
+        0 0 30px var(--primary);
+    transform: translateY(-3px);
+}
+
+/* Botão com efeito de osso */
+button {
+    background: var(--gradient-2);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+}
+
+button::before {
+    content: "🦴";
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    transition: left 0.4s ease;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    left: 30px;
+}
+
+button:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    letter-spacing: 4px;
+}
+
+/* Linha divisória com pegadas */
+hr {
+    border: none;
+    height: 30px;
+    background: repeating-linear-gradient(90deg, 
+        transparent,
+        transparent 20px,
+        "🐾" 20px,
+        "🐾" 40px);
+    width: 90%;
+    margin: 40px auto;
+    animation: walkLine 3s linear infinite;
+}
+
+/* Container da imagem */
+.image-container {
+    perspective: 1000px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.imagem_cachorro {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+    margin: 20px 0;
+    animation: dogAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    transform-style: preserve-3d;
+}
+
+.imagem_cachorro:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.1);
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 50px var(--primary);
+    border-color: var(--accent);
+}
+
+/* Moldura de ossos */
+.image-frame {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 3px dashed transparent;
+    border-radius: 40px;
+    animation: frameBoneRotate 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes frameBoneRotate {
+    0% { border-color: rgba(255, 179, 71, 0.5); transform: rotate(0deg); }
+    25% { border-color: rgba(139, 69, 19, 0.5); }
+    50% { border-color: rgba(255, 215, 0, 0.5); }
+    75% { border-color: rgba(255, 179, 71, 0.5); }
+    100% { border-color: rgba(139, 69, 19, 0.5); transform: rotate(360deg); }
+}
+
+/* Texto do nome */
+.nome_cachorro {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--secondary);
+    font-size: 2.5rem;
+    font-weight: 800;
+    padding: 25px 40px;
+    border-radius: 60px;
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+    animation: textAppear 0.8s ease-out 0.3s both;
+    text-align: center;
+    max-width: 700px;
+    margin: 30px auto;
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Mensagens flash */
+.flash-messages {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    background: linear-gradient(135deg, #ff6b6b, #c92a2a);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    animation: messageSlide 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: var(--shadow-md), 0 0 30px rgba(255, 107, 107, 0.5);
+    text-align: center;
+    font-weight: 600;
+    position: relative;
+    border-left: 10px solid #ffd700;
+}
+
+/* Loading animation */
+@keyframes dogLoading {
+    0% {
+        transform: scale(1) rotateY(0deg);
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2) rotateY(180deg);
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        transform: scale(1) rotateY(360deg);
+        filter: hue-rotate(360deg);
+    }
+}
+
+img[src=""] {
+    animation: dogLoading 2s ease-in-out infinite;
+    border: 5px solid var(--primary);
+    opacity: 0.8;
+    box-shadow: 0 0 100px var(--primary);
+}
+
+/* Cursor personalizado */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text x="0" y="20" font-size="20">🐕</text></svg>') 12 12, auto;
+}
+
+button, input, .imagem_cachorro {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text x="0" y="20" font-size="20">🦴</text></svg>') 12 12, pointer;
+}
+
+/* Media queries */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 4rem;
+    }
+    
+    h1::before, h1::after {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem;
+    }
+    
+    h1::before, h1::after {
+        display: none;
+    }
+    
+    form {
+        padding: 40px 20px;
+    }
+    
+    form::before, form::after {
+        font-size: 60px;
+        top: -40px;
+    }
+    
+    .nome_cachorro {
+        font-size: 2rem;
+        padding: 20px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .imagem_cachorro {
+        max-width: 280px;
+    }
+    
+    .nome_cachorro {
+        font-size: 1.5rem;
+        padding: 15px 20px;
+    }
+    
+    button {
+        font-size: 1.1rem;
+        padding: 15px 25px;
+    }
+}
